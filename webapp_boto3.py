@@ -40,6 +40,17 @@ subnet2 = client.create_subnet(
 subnet1_id = subnet1['Subnet']['SubnetId']        # var to store subnet ID's 
 subnet2_id = subnet2['Subnet']['SubnetId']
 
+# Enable auto public IP on subnet
+client.modify_subnet_attribute(
+    SubnetId=subnet1_id,
+    MapPublicIpOnLaunch={'Value': True}
+)
+
+client.modify_subnet_attribute(
+    SubnetId=subnet2_id,
+    MapPublicIpOnLaunch={'Value': True}
+)
+
 # Creating a route table
 
 rt = client.create_route_table(VpcId=vpc_id)
